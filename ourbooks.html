@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/ourbooks.css">
+    <title>our books</title>
+</head>
+<body>
+<header>
+    <h1>OUR LITTLE WORLD</h1>
+    <nav>
+      <a href="index.html">happy birthdayyy</a>
+      <a href="ourworld.html">our little planet</a>
+      <a href="memories.html">memories</a>
+      <a href="ourbooks.html"> our books</a>
+      <a href="ourfilms.html">our films</a>
+      <a href="ourmusic.html">our music</a>
+    </nav>
+</header>
+
+<section class="books-section">
+  <h2>our current reads.</h2>
+
+  <div class="books-grid">
+    <div class="book-card">
+      <img src="images/book1.jpg" alt="The Assassin's Blade cover">
+      <h3>The Assassin's Blade</h3>
+      <p>by Sarah J. Maas</p>
+    </div>
+
+    <div class="book-card">
+      <img src="images/book2.jpg" alt="A Conjuring of Light cover">
+      <h3>A Conjuring of Light</h3>
+      <p>by V. E. Schwab</p>
+    </div>
+  </div>
+</section>
+
+<section class="tbr-section">
+  <h2>our most anticipated reads(that we wanna read together) ✨</h2>
+
+  <div class="tbr-grid">
+    <div class="tbr-book tilt-left">
+      <img src="images/book3.jpg" alt="The Alchemy of Secrets">
+      <div class="note">The alchemy of secrets<br><small>by stefanie garber</small></div>
+    </div>
+
+    <div class="tbr-book tilt-right">
+      <img src="images/book4.jpg" alt="Six of Crows">
+      <div class="note">the unmaking of june farrow<br><small>by Adrienne Young</small></div>
+    </div>
+
+    <div class="tbr-book tilt-left">
+      <img src="images/book6.jpg" alt="The Song of Achilles">
+      <div class="note"> claiming 10</div><br><small>by Chloe walsh</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="series-section">
+  <h2>our favorite book series 💕</h2>
+
+  <div class="series-scroll">
+    <div class="series-card tilt-left">
+      <img src="images/book7.jpg" alt="A Good Girl's Guide to Murder">
+      <div class="note">A Good Girl’s Guide to Murder<br><small>by Holly Jackson</small></div>
+    </div>
+
+    <div class="series-card tilt-right">
+      <img src="images/book8.jpg" alt="Once Upon a Broken Heart">
+      <div class="note">Once Upon a Broken Heart<br><small>by Stephanie Garber</small></div>
+    </div>
+
+    <div class="series-card tilt-left">
+      <img src="images/book9.webp" alt="Boys of Tommen">
+      <div class="note">Boys of Tommen<br><small>by Chloe Walsh</small></div>
+    </div>
+
+    <div class="series-card tilt-right">
+      <img src="images/book10.jpg" alt="ACOTAR">
+      <div class="note">ACOTAR<br><small>by Sarah J. Maas</small></div>
+    </div>
+
+    <div class="series-card tilt-left">
+      <img src="images/book11.jpg" alt="Throne of Glass">
+      <div class="note">Throne of Glass<br><small>by Sarah J. Maas</small></div>
+    </div>
+
+    <div class="series-card tilt-right">
+      <img src="images/book12.jpg" alt="Lord of the Rings">
+      <div class="note">Lord of the Rings<br><small>by J.R.R. Tolkien</small></div>
+    </div>
+
+    <div class="series-card tilt-left">
+      <img src="images/book13.jpg" alt="Six of Crows">
+      <div class="note">Six of Crows<br><small>by Leigh Bardugo</small></div>
+    </div>
+
+    <div class="series-card tilt-right">
+      <img src="images/book14.jpg" alt="Divine Rivals">
+      <div class="note">Divine Rivals<br><small>by Rebecca Ross</small></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="goodreads-section">
+  <h2>our goodreads(yk for every update)</h2>
+  <div class="goodreads-accounts">
+    <!-- Friend 1 -->
+    <div class="goodreads-card">
+      <div class="polaroid">
+        <img src="images/nino.jpg" alt="Stack of Books doodle">
+        <p class="name">Nino's Goodreads</p>
+        <a href="https://www.goodreads.com/user/show/178168605?ref=nav_profile_l" target="_blank" class="goodreads-btn">Visit Profile</a>
+      </div>
+    </div>
+
+    <!-- Friend 2 -->
+    <div class="goodreads-card">
+      <div class="polaroid">
+        <img src="images/sofi.jpg" alt="Cute book doodle">
+        <p class="name">sofi's Goodreads</p>
+        <a href="https://www.goodreads.com/user/show/179670203-sofi-ivykarma" target="_blank" class="goodreads-btn">Visit Profile</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="rec-notes-section">
+  <div class="rec-note rec-note--left" data-key="books_you_want_me_to_read">
+    <h3 class="rec-note__title">books you want me to read</h3>
+    <textarea class="rec-note__textarea" placeholder="type here…"></textarea>
+  </div>
+
+  <div class="rec-note rec-note--right" data-key="books_i_want_you_to_read">
+    <h3 class="rec-note__title">books i want you to read</h3>
+    <textarea class="rec-note__textarea" placeholder="type here…"></textarea>
+  </div>
+</section>
+
+
+  <script>
+    // Load saved notes
+    document.getElementById("note1").value = localStorage.getItem("note1") || "";
+    document.getElementById("note2").value = localStorage.getItem("note2") || "";
+
+    // Save notes on typing
+    document.getElementById("note1").addEventListener("input", function() {
+      localStorage.setItem("note1", this.value);
+    });
+
+    document.getElementById("note2").addEventListener("input", function() {
+      localStorage.setItem("note2", this.value);
+    });
+  </script>
+<script>
+  (function () {
+    const cards = document.querySelectorAll('.rec-note[data-key]');
+    cards.forEach(card => {
+      const key = 'ourbooks_' + card.dataset.key;
+      const area = card.querySelector('.rec-note__textarea');
+
+      // Load saved text
+      try { area.value = localStorage.getItem(key) || ""; } catch (e) {}
+
+      // Save on input
+      area.addEventListener('input', () => {
+        try { localStorage.setItem(key, area.value); } catch (e) {}
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

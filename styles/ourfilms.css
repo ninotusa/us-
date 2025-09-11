@@ -1,0 +1,293 @@
+/* --- RESET.CSS --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Base fixes after reset */
+html {
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  text-rendering: optimizeLegibility;
+}
+
+/* Restore semantic spacing */
+p {
+  margin-bottom: 1em;  /* ensures space between paragraphs */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: inherit;
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* Import Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;500;700&family=Great+Vibes&display=swap');
+
+/* Background */
+/* Background */
+body {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+
+    /* Layered background */
+    background: 
+    url('../images/background\ 4.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* keeps image fixed while scrolling */
+    background-position: center;
+}
+
+
+@keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating Glitter Particles */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+                      radial-gradient(2px 2px at 70% 80%, #ffe1ff, transparent),
+                      radial-gradient(2px 2px at 40% 60%, #b299ff, transparent),
+                      radial-gradient(2px 2px at 80% 20%, #ffb6f9, transparent);
+    background-repeat: repeat;
+    animation: twinkle 8s linear infinite;
+    z-index: 0;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+/* Header */
+header {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    color: white;
+    width: 100%;
+    padding: 30px 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 8px 25px rgba(200, 100, 255, 0.4);
+}
+
+/* Title */
+header h1 {
+    margin: 0;
+    font-size: 4rem; /* bigger title */
+    font-weight: 700;
+    letter-spacing: 4px;
+    background: linear-gradient(90deg, #ff9d9d, #6f126f, #cfa3ff, #670b62);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+    text-shadow: 0 0 25px rgba(130, 22, 130, 0.7);
+     font-family: 'Great Vibes', cursive;
+}
+
+@keyframes shine {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+/* Navigation */
+nav {
+    margin-top: 15px;
+    display: flex;
+    gap: 25px;
+    z-index: 2;
+}
+
+nav a {
+    text-decoration: none;
+    font-family: 'Great Vibes', cursive; /* cursive links */
+    color: #fff;
+    font-size: 1.5rem;
+    padding: 6px 16px;
+    border-radius: 25px;
+    position: relative;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    transition: all 0.4s ease;
+    overflow: hidden;
+    box-shadow: 0 0 12px rgba(200, 100, 255, 0.3);
+}
+
+/* Shiny hover effect */
+nav a::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -60px;
+    width: 50px; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.9), transparent);
+    transform: skewX(-25deg);
+    transition: 0.6s;
+}
+
+nav a:hover::before {
+    left: 130%;
+}
+
+nav a:hover {
+    transform: scale(1.15);
+    background: rgba(255, 215, 255, 0.4);
+    box-shadow: 0 0 25px rgba(255, 200, 255, 0.8), 0 0 40px rgba(180, 120, 255, 0.6);
+    color: #ffe4ff;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.7rem;
+    }
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    nav a {
+        font-size: 1.2rem;
+        padding: 5px 14px;
+    }
+}
+films-page {
+  max-width: 900px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  margin-bottom: 50px;
+}
+.hero h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+  margin-bottom: 10px;
+  color: #ffcadf;
+}
+.hero p { font-size: 1.2rem; opacity: 0.8; }
+
+/* Sections */
+section {
+  margin: 50px 0;
+}
+section h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #ffd6ff;
+}
+
+/* Poster Grid */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+.poster {
+  background: #fff;
+  color: #222;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  overflow: hidden;
+  transition: transform 0.3s;
+  width: 160px;
+  text-align: center;
+}
+.poster img { width: 100%; display: block; }
+.poster h3 { padding: 10px; font-size: 1rem; }
+.poster:hover { transform: translateY(-8px); }
+
+/* Watchlist */
+#watch-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+#watch-list li {
+  background: #ffe4f8;
+  color: #333;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.remove { margin-left: 8px; cursor: pointer; }
+
+.watch-form {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.watch-form input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+.watch-form button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #ffcafc;
+  font-weight: bold;
+}
+
+/* Notes */
+#notes {
+  width: 100%;
+  min-height: 140px;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+  color: #222;
+}
+
+/* Links */
+.links a {
+  color: #ffcadf;
+  text-decoration: none;
+  font-weight: bold;
+}
+.links a:hover { text-decoration: underline; }

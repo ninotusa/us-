@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Films</title>
+  <link rel="stylesheet" href="styles/ourfilms.css">
+</head>
+<body>
+
+<header>
+  <h1>OUR LITTLE WORLD</h1>
+  <nav>
+    <a href="index.html">happy birthdayyy</a>
+    <a href="ourworld.html">our little planet</a>
+    <a href="memories.html">memories</a>
+    <a href="ourbooks.html">our books</a>
+    <a href="ourfilms.html">our films</a>
+    <a href="ourmusic.html">our music</a>
+  </nav>
+</header>
+
+<main class="films-page">
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>🎥 Our Cinema Journal</h2>
+    <p>A little space for the films we love, the ones we want to see, and the stories they left us with.</p>
+  </section>
+
+  <!-- Favorite Films -->
+  <section>
+    <h2>⭐ Favorites</h2>
+    <div class="grid">
+      <article class="poster">
+        <img src="https://upload.wikimedia.org/wikipedia/en/8/8a/Dune_%282021_film%29.jpg" alt="Dune">
+        <h3>Dune</h3>
+      </article>
+      <article class="poster">
+        <img src="https://upload.wikimedia.org/wikipedia/en/0/0d/Titanic_poster.jpg" alt="Titanic">
+        <h3>Titanic</h3>
+      </article>
+      <article class="poster">
+        <img src="https://upload.wikimedia.org/wikipedia/en/f/fc/La_La_Land_%28film%29.png" alt="La La Land">
+        <h3>La La Land</h3>
+      </article>
+    </div>
+  </section>
+
+  <!-- Watchlist -->
+  <section>
+    <h2>🍿 Watchlist</h2>
+    <ul id="watch-list"></ul>
+    <div class="watch-form">
+      <input type="text" id="watch-input" placeholder="Add a film…">
+      <button id="watch-btn">Add</button>
+    </div>
+  </section>
+
+  <!-- Notes -->
+  <section>
+    <h2>✍️ Notes</h2>
+    <textarea id="notes" placeholder="Write your thoughts here…"></textarea>
+  </section>
+
+  <!-- Letterboxd -->
+  <section>
+    <h2>📽 Letterboxd</h2>
+    <p class="links">
+      <a href="https://letterboxd.com/" target="_blank">Your Account</a> • 
+      <a href="https://letterboxd.com/" target="_blank">Best Friend’s Account</a>
+    </p>
+  </section>
+
+</main>
+
+<script>
+  // Watchlist
+  const input = document.getElementById('watch-input');
+  const btn = document.getElementById('watch-btn');
+  const list = document.getElementById('watch-list');
+
+  function loadList() {
+    const films = JSON.parse(localStorage.getItem('watch_films') || '[]');
+    list.innerHTML = '';
+    films.forEach((film, i) => {
+      const li = document.createElement('li');
+      li.innerHTML = `${film} <span class="remove" data-i="${i}">✖</span>`;
+      list.appendChild(li);
+    });
+  }
+
+  btn.addEventListener('click', () => {
+    const val = input.value.trim();
+    if (!val) return;
+    const films = JSON.parse(localStorage.getItem('watch_films') || '[]');
+    films.push(val);
+    localStorage.setItem('watch_films', JSON.stringify(films));
+    input.value = '';
+    loadList();
+  });
+
+  list.addEventListener('click', e => {
+    if (e.target.classList.contains('remove')) {
+      const i = e.target.dataset.i;
+      const films = JSON.parse(localStorage.getItem('watch_films') || '[]');
+      films.splice(i, 1);
+      localStorage.setItem('watch_films', JSON.stringify(films));
+      loadList();
+    }
+  });
+
+  // Notes
+  const notes = document.getElementById('notes');
+  notes.value = localStorage.getItem('film_notes') || '';
+  notes.addEventListener('input', () => {
+    localStorage.setItem('film_notes', notes.value);
+  });
+
+  loadList();
+</script>
+
+</body>
+</html>
